@@ -30,4 +30,11 @@ public class GlobalControllerAdvice {
     public String globalHostname() {
         return quizService.getHostname();
     }
+
+    @ModelAttribute("canonicalUrl")
+    public String canonicalUrl(HttpServletRequest request) {
+        String uri = request.getRequestURI();
+        // Optional: doppelte Slashes vermeiden, falls baseUrl mit "/" endet
+        return globalHostname().replaceAll("/$", "") + uri;
+    }
 }
